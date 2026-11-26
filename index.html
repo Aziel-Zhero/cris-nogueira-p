@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cris Nogueira</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'deep-espresso': '#2B1810',
+            'warm-brown': '#5C3A28',
+            'amber-caramel': '#9A5B32',
+            'sand-beige': '#EFE6DC',
+            'warm-cream': '#E3D5C5',
+            'primary': '#9A5B32',
+            'on-primary': '#FFFBFF',
+            'secondary': '#5C3A28',
+            'on-secondary': '#FFFBFF',
+            'tertiary': '#2B1810',
+            'on-tertiary': '#EFE6DC',
+            'surface': '#EFE6DC',
+            'on-surface': '#2B1810',
+            'surface-container': '#E3D5C5',
+            'surface-container-low': '#F9EFE5',
+            'on-surface-variant': '#5C3A28',
+            'outline': '#7C766E',
+            'outline-variant': '#CDC5BC',
+            'caramel-80': '#FFB68B',
+            'espresso-90': '#FFDBCD',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '12px',
+            'md': '16px',
+            'lg': '20px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '32px',
+          },
+          fontFamily: {
+            'display': ['"Gelasio"', 'sans-serif'],
+            'headline': ['"Gelasio"', 'sans-serif'],
+            'title': ['"Lato"', 'sans-serif'],
+            'body': ['"Lato"', 'sans-serif'],
+            'label': ['"Lato"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1px', fontWeight: '700' }],
+            'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '180ms',
+            'panel-glide': '450ms',
+            'equalizer-pulse': '900ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'panel-glide': 'cubic-bezier(0.22, 1, 0.36, 1)',
+            'equalizer-pulse': 'ease-in-out',
+          },
+        },
+      },
+    };
+  </script>
+ <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon.png?v=2">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,600;0,700;1,400&amp;family=Lato:wght@300;400;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    html,
+    body,
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    html,
+    body {
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      background: linear-gradient(125deg, #EFE6DC 0%, #E3D5C5 100%);
+    }
+
+    .parallax-layer {
+      position: absolute;
+      inset: -6% -12%;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .ambient-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(88px);
+    }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.035;
+      background-image: repeating-radial-gradient(circle at 17% 32%,
+          #2B1810 0,
+          #2B1810 1px,
+          transparent 1px,
+          transparent 3px);
+      background-size: 6px 6px;
+    }
+
+    .glass-sand {
+      background: rgba(255, 248, 240, 0.58);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(92, 58, 40, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.58),
+        0 16px 38px -14px rgba(43, 24, 16, 0.14);
+    }
+
+    .glass-sand-interactive {
+      transition:
+        transform 180ms ease-out,
+        background-color 180ms ease-out,
+        border-color 180ms ease-out;
+    }
+
+    .glass-sand-interactive:hover {
+      background: rgba(255, 248, 240, 0.78);
+      border-color: rgba(154, 91, 50, 0.42);
+      transform: translateY(-2px);
+    }
+
+    @keyframes eqBounce {
+
+      0%,
+      100% {
+        transform: scaleY(0.26);
+      }
+
+      50% {
+        transform: scaleY(1);
+      }
+    }
+
+    .nav-eq {
+      opacity: 0;
+      transition: opacity 180ms ease-out;
+    }
+
+    .nav-jump:hover .nav-eq,
+    .nav-jump:focus-visible .nav-eq {
+      opacity: 1;
+    }
+
+    @media (max-width: 767px) {
+      .nav-jump.is-active .nav-eq {
+        opacity: 1;
+      }
+    }
+
+    .nav-eq-bar {
+      transform-origin: bottom;
+      transform: scaleY(0.32);
+    }
+
+    .nav-jump:hover .nav-eq-bar,
+    .nav-jump:focus-visible .nav-eq-bar {
+      animation: eqBounce 760ms ease-in-out infinite;
+    }
+
+    @media (max-width: 767px) {
+      .nav-jump.is-active .nav-eq-bar {
+        animation: eqBounce 760ms ease-in-out infinite;
+      }
+    }
+
+    .nav-jump .jump-indicator {
+      opacity: 0;
+      transition: opacity 180ms ease-out, transform 180ms ease-out;
+    }
+
+    .nav-jump.is-active .jump-indicator {
+      opacity: 1;
+    }
+
+    .nav-jump.is-active .nav-label {
+      color: #9A5B32;
+    }
+
+    .ticket-modal {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease-out;
+    }
+
+    .ticket-modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .ticket-modal-panel {
+      transform: translate3d(0, 14px, 0) scale(0.98);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ticket-modal.is-open .ticket-modal-panel {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .nav-jump:hover .nav-eq-bar,
+      .nav-jump:focus-visible .nav-eq-bar,
+      .nav-jump.is-active .nav-eq-bar {
+        animation: none;
+        transform: scaleY(0.65);
+      }
+
+      .ticket-modal,
+      .ticket-modal-panel,
+      .glass-sand-interactive {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="ambient-canvas" aria-hidden="true">
+    <div id="parallax-blobs" class="parallax-layer">
+      <div class="ambient-blob -top-24 left-12 w-[34rem] h-[34rem]" style="background: #9A5B32; opacity: 0.16;"></div>
+      <div class="ambient-blob top-1/4 left-[42%] w-[30rem] h-[26rem]" style="background: #B87A56; opacity: 0.18;">
+      </div>
+      <div class="ambient-blob -bottom-32 right-8 w-[36rem] h-[36rem]" style="background: #3D2216; opacity: 0.12;">
+      </div>
+      <div class="ambient-blob bottom-12 left-1/4 w-[28rem] h-[22rem]" style="background: #9A5B32; opacity: 0.12;">
+      </div>
+    </div>
+
+    <svg id="parallax-arcs" class="parallax-layer w-[124%] h-[112%]" viewBox="0 0 1600 960"
+      preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="1260" cy="220" r="190" stroke="rgba(92, 58, 40, 0.14)" stroke-width="1"></circle>
+      <circle cx="1260" cy="220" r="255" stroke="rgba(92, 58, 40, 0.14)" stroke-width="1"></circle>
+      <circle cx="1260" cy="220" r="320" stroke="rgba(92, 58, 40, 0.10)" stroke-width="1"></circle>
+      <path d="M -80 710 C 240 540, 520 840, 890 640 C 1180 480, 1400 600, 1660 490" stroke="rgba(92, 58, 40, 0.14)"
+        stroke-width="1"></path>
+      <path d="M -40 790 C 300 620, 600 900, 970 700 C 1240 555, 1440 670, 1680 570" stroke="rgba(92, 58, 40, 0.10)"
+        stroke-width="1"></path>
+      <path d="M 210 -60 C 270 250, 540 350, 440 700" stroke="rgba(92, 58, 40, 0.12)" stroke-width="1"></path>
+    </svg>
+
+    <div class="paper-grain"></div>
+  </div>
+
+  <!-- Weightless Transparent Navigation Menu -->
+  <aside aria-label="Navegação principal"
+    class="fixed top-0 inset-x-0 md:inset-y-0 md:right-auto md:w-36 z-30 bg-transparent border-0 px-gutter-md py-gutter-md md:py-gutter-xl md:px-gutter-lg flex flex-row md:flex-col items-center md:items-start justify-between md:justify-center">
+    <nav aria-label="Seções da página"
+      class="w-full flex flex-row md:flex-col items-center md:items-start justify-between md:justify-center gap-gutter-sm md:gap-gutter-lg">
+      <button type="button" data-jump="hero"
+        class="nav-jump is-active inline-flex items-center gap-gutter-xs md:gap-gutter-sm text-deep-espresso">
+        <span class="jump-indicator hidden md:inline-block w-1.5 h-1.5 rounded-full bg-primary"></span>
+        <span
+          class="nav-label font-label text-label-sm md:text-label-lg uppercase md:normal-case text-deep-espresso">Início</span>
+        <span class="nav-eq inline-flex items-end gap-0.5 h-3.5" aria-hidden="true">
+          <span class="nav-eq-bar w-0.5 h-2.5 rounded-full bg-primary" style="animation-delay: 0ms;"></span>
+          <span class="nav-eq-bar w-0.5 h-3.5 rounded-full bg-primary" style="animation-delay: 120ms;"></span>
+          <span class="nav-eq-bar w-0.5 h-2 rounded-full bg-primary" style="animation-delay: 240ms;"></span>
+          <span class="nav-eq-bar w-0.5 h-3.5 rounded-full bg-primary" style="animation-delay: 90ms;"></span>
+          <span class="nav-eq-bar w-0.5 h-2.5 rounded-full bg-primary" style="animation-delay: 300ms;"></span>
+        </span>
+      </button>
+
+      <button type="button" data-jump="sobre"
+        class="nav-jump inline-flex items-center gap-gutter-xs md:gap-gutter-sm text-deep-espresso">
+        <span class="jump-indicator hidden md:inline-block w-1.5 h-1.5 rounded-full bg-primary"></span>
+        <span
+          class="nav-label font-label text-label-sm md:text-label-lg uppercase md:normal-case text-deep-espresso">Sobre</span>
+        <span class="nav-eq inline-flex items-end gap-0.5 h-3.5" aria-hidden="true">
+          <span class="nav-eq-bar w-0.5 h-2.5 rounded-full bg-primary" style="animation-delay: 0ms;"></span>
+          <span class="nav-eq-bar w-0.5 h-3.5 rounded-full bg-primary" style="animation-delay: 120ms;"></span>
+          <span class="nav-eq-bar w-0.5 h-2 rounded-full bg-primary" style="animation-delay: 240ms;"></span>
+          <span class="nav-eq-bar w-0.5 h-3.5 rounded-full bg-primary" style="animation-delay: 90ms;"></span>
+          <span class="nav-eq-bar w-0.5 h-2.5 rounded-full bg-primary" style="animation-delay: 300ms;"></span>
+        </span>
+      </button>
+
+      <button type="button" data-jump="agenda"
+        class="nav-jump inline-flex items-center gap-gutter-xs md:gap-gutter-sm text-deep-espresso">
+        <span class="jump-indicator hidden md:inline-block w-1.5 h-1.5 rounded-full bg-primary"></span>
+        <span
+          class="nav-label font-label text-label-sm md:text-label-lg uppercase md:normal-case text-deep-espresso">Eventos</span>
+        <span class="nav-eq inline-flex items-end gap-0.5 h-3.5" aria-hidden="true">
+          <span class="nav-eq-bar w-0.5 h-2.5 rounded-full bg-primary" style="animation-delay: 0ms;"></span>
+          <span class="nav-eq-bar w-0.5 h-3.5 rounded-full bg-primary" style="animation-delay: 120ms;"></span>
+          <span class="nav-eq-bar w-0.5 h-2 rounded-full bg-primary" style="animation-delay: 240ms;"></span>
+          <span class="nav-eq-bar w-0.5 h-3.5 rounded-full bg-primary" style="animation-delay: 90ms;"></span>
+          <span class="nav-eq-bar w-0.5 h-2.5 rounded-full bg-primary" style="animation-delay: 300ms;"></span>
+        </span>
+      </button>
+
+      <button type="button" data-jump="redes"
+        class="nav-jump inline-flex items-center gap-gutter-xs md:gap-gutter-sm text-deep-espresso">
+        <span class="jump-indicator hidden md:inline-block w-1.5 h-1.5 rounded-full bg-primary"></span>
+        <span
+          class="nav-label font-label text-label-sm md:text-label-lg uppercase md:normal-case text-deep-espresso">Redes</span>
+        <span class="nav-eq inline-flex items-end gap-0.5 h-3.5" aria-hidden="true">
+          <span class="nav-eq-bar w-0.5 h-2.5 rounded-full bg-primary" style="animation-delay: 0ms;"></span>
+          <span class="nav-eq-bar w-0.5 h-3.5 rounded-full bg-primary" style="animation-delay: 120ms;"></span>
+          <span class="nav-eq-bar w-0.5 h-2 rounded-full bg-primary" style="animation-delay: 240ms;"></span>
+          <span class="nav-eq-bar w-0.5 h-3.5 rounded-full bg-primary" style="animation-delay: 90ms;"></span>
+          <span class="nav-eq-bar w-0.5 h-2.5 rounded-full bg-primary" style="animation-delay: 300ms;"></span>
+        </span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- Full-Viewport Horizontal Experience -->
+  <main id="horizontal-track"
+    class="no-scrollbar relative z-10 w-full h-screen flex flex-row overflow-x-auto overflow-y-hidden snap-x snap-mandatory md:snap-none">
+
+    <!-- 1. HERO & ARTIST PHOTO -->
+    <section id="hero" data-section="hero"
+      class="shrink-0 w-screen h-screen snap-start flex items-center px-gutter-md pt-14 pb-gutter-md md:pl-40 md:pr-section md:py-gutter-xl">
+      <div
+        class="w-full max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-lg md:gap-gutter-xl items-center">
+        <div class="md:col-span-6 relative">
+          <div class="relative rounded-xl overflow-hidden border border-deep-espresso/15 shadow-lg bg-deep-espresso">
+            <img
+              src="/img/cris-nogueira-hero.jpeg"
+              alt="Retrato editorial de Cris Nogueira"
+              class="w-full h-64 md:h-[540px] object-cover object-top">
+            <div
+              class="glass-sand absolute inset-x-3 md:inset-x-4 bottom-3 md:bottom-4 p-gutter-sm md:p-gutter-md rounded-lg flex items-center justify-between gap-gutter-sm text-deep-espresso"
+              style="background: rgba(255, 248, 240, 0.85);">
+              <div class="flex items-center gap-gutter-xs">
+                <span role="status" aria-label="Turnê 2026"
+                  class="inline-block w-2 h-2 rounded-full bg-primary shrink-0"></span>
+                <span class="font-label text-label-sm uppercase text-deep-espresso whitespace-nowrap">Turnê 2026</span>
+              </div>
+              <span class="font-mono text-mono-sm text-deep-espresso tabular-nums">@crisnogueira.cantora</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 flex flex-col items-start gap-gutter-md md:gap-gutter-lg">
+          <span role="status"
+            class="glass-sand inline-flex items-center px-3 py-1 rounded-full text-secondary font-label text-label-sm uppercase">
+            Sertanejo Contemporâneo
+          </span>
+
+          <h1 class="font-display text-display-xl-mobile md:text-display-xl text-deep-espresso text-balance">
+            Cris Nogueira
+          </h1>
+
+          <p class="font-body text-body-md md:text-body-lg text-deep-espresso max-w-prose text-pretty">
+            Sertanejo com energia, talento e muita animação!<br>
+            Meus amores as músicas sertanejas são meu forte mas eu gosto de passear pelo pop, rock e outros estilos,
+            colocando todo mundo para cantar, dançar e se divertir. Um show dinâmico, descontraído e profissional, com
+            repertório que acompanha o clima do público e faz de cada apresentação um momento especial.
+          </p>
+
+          <div class="w-full md:w-auto flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md">
+            <!-- <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-deep-espresso text-sand-beige font-label text-label-lg transition-colors duration-state-change hover:bg-primary">
+              <span class="material-symbols-outlined text-title-md text-caramel-80" aria-hidden="true">headphones</span>
+              <span>Ouvir no Spotify</span>
+            </a> -->
+
+          
+          <a href="https://wa.me/5512974014919?text=Ol%C3%A1%21%20Tudo%20bem%3F%20Gostaria%20de%20saber%20mais%20sobre%20valores%20e%20disponibilidade%20para%20uma%20apresenta%C3%A7%C3%A3o%20musical%20em%20meu%20estabelecimento.%20Poderia%20me%20passar%20as%20informa%C3%A7%C3%B5es%20sobre%20contrata%C3%A7%C3%A3o%3F"
+            target="_blank" rel="noopener noreferrer"
+            class="w-full md:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-[#25D366] text-white font-label text-label-lg transition-colors duration-state-change hover:bg-[#1DA851]">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span>Gostou? Então bora marcar esse show!</span>
+          </a>
+
+
+          <button type="button" data-jump="agenda"
+            class="nav-jump glass-sand glass-sand-interactive inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-deep-espresso font-label text-label-lg">
+            <span>Ver Agenda</span>
+          </button>
+        </div>
+
+        <button type="button" data-jump="sobre"
+          class="nav-jump inline-flex items-center gap-gutter-sm pt-gutter-xs text-warm-brown hover:text-deep-espresso transition-colors duration-state-change">
+          <span class="font-label text-label-sm uppercase">Role para baixo para ir ao lado</span>
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">east</span>
+        </button>
+      </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT (SOBRE) -->
+    <section id="sobre" data-section="sobre"
+      class="shrink-0 w-screen h-screen snap-start flex items-center px-gutter-md pt-14 pb-gutter-md md:pl-40 md:pr-section md:py-gutter-xl">
+      <div class="w-full max-w-4xl mx-auto flex flex-col gap-gutter-md md:gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-warm-brown">Biografia &amp; Essência</span>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-deep-espresso text-balance">
+              A História na Voz
+            </h2>
+          </div>
+          <span class="font-mono text-mono-sm text-warm-brown tabular-nums">02 / SOBRE</span>
+        </div>
+
+        <article
+          class="glass-sand p-gutter-md md:p-gutter-xl rounded-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-md md:gap-gutter-lg items-center">
+          <div class="md:col-span-5 rounded-lg overflow-hidden border border-deep-espresso/15">
+            <img
+              src="/img/cris-nogueira-sobre.png"
+              alt="Cris Nogueira se apresentando em palco acústico intimista" class="w-full h-44 md:h-72 object-cover">
+          </div>
+
+          <div class="md:col-span-7 flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-headline-md text-deep-espresso">
+              Do interior paulista para os palcos do Brasil
+            </h3>
+            <p class="font-body text-body-md md:text-body-lg text-deep-espresso text-pretty">
+              Cris Nogueira cresceu cercada por modas de viola e encontros familiares ao redor do violão. Sua identidade
+              une o romantismo clássico do sertanejo raiz à estética moderna dos shows acústicos.
+            </p>
+            <div
+              class="grid grid-cols-3 gap-gutter-sm md:gap-gutter-md pt-gutter-sm md:pt-gutter-md border-t border-warm-brown/20">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md text-secondary tabular-nums">120+</span>
+                <span class="font-label text-label-sm text-deep-espresso">Shows/ano</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md text-secondary tabular-nums">14</span>
+                <span class="font-label text-label-sm text-deep-espresso">Autorais</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md text-secondary">Acústico</span>
+                <span class="font-label text-label-sm text-deep-espresso">Formato</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED NEXT EVENT & TOUR DATES (EVENTOS) -->
+    <section id="agenda" data-section="agenda"
+      class="shrink-0 w-screen md:w-[1440px] h-screen snap-start flex items-center px-gutter-md pt-14 pb-gutter-md md:pl-40 md:pr-section md:py-gutter-xl">
+      <div class="w-full flex flex-col gap-gutter-md md:gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-warm-brown">Turnê 2026</span>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-deep-espresso text-balance">
+              Agenda de Shows
+            </h2>
+          </div>
+          <span class="font-mono text-mono-sm text-warm-brown tabular-nums">03 / EVENTOS</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md md:gap-gutter-lg items-stretch">
+          <article
+            class="glass-sand md:col-span-5 p-gutter-lg md:p-gutter-xl rounded-xl text-deep-espresso flex flex-col justify-between gap-gutter-md md:gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm md:gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span role="status"
+                  class="inline-flex items-center px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase whitespace-nowrap">
+                  Próximo Evento
+                </span>
+                <span class="font-label text-label-sm text-secondary uppercase whitespace-nowrap">Últimos
+                  Ingressos</span>
+              </div>
+
+              <div class="flex items-center gap-gutter-md py-gutter-xs border-b border-warm-brown/20">
+                <span
+                  class="font-display text-display-lg-mobile md:text-display-lg text-deep-espresso tabular-nums leading-none">
+                  30 DEZ
+                </span>
+                <span class="font-mono text-mono-sm text-secondary uppercase tabular-nums">
+                  Segunda · 19h00
+                </span>
+              </div>
+
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-espresso">
+                  Pindamonhangaba, SP
+                </h3>
+                <p class="font-title text-title-md text-secondary">
+                  Praça do Quartel - Centro
+                </p>
+              </header>
+            </div>
+
+            <footer
+              class="pt-gutter-sm md:pt-gutter-md border-t border-warm-brown/20 flex flex-wrap items-center justify-between gap-gutter-sm">
+              <button type="button" data-open-ticket data-event-title="Ribeirão Preto, SP"
+                data-event-date="14 DEZ · Sábado · 21h00" data-event-venue="Arena Villa Sertaneja"
+                data-event-lot="Últimos Ingressos · 2º Lote" data-event-price="R$ 90"
+                data-event-url="https://www.sympla.com.br"
+                class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-deep-espresso text-sand-beige font-label text-label-lg transition-colors duration-state-change hover:bg-primary">
+                <span>Garantir Ingresso</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">confirmation_number</span>
+              </button>
+            </footer>
+          </article>
+
+          <div class="md:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-gutter-sm md:gap-gutter-md items-stretch">
+            <article
+              class="glass-sand h-full p-gutter-md md:p-gutter-lg rounded-xl flex md:flex-col items-center md:items-stretch justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-secondary tabular-nums">09 JAN · 22H00</span>
+                <h3 class="font-headline text-title-md md:text-headline-md text-deep-espresso">Goiânia, GO</h3>
+                <p class="hidden md:block font-body text-body-md text-deep-espresso">Espaço Cerrado Acústico</p>
+              </div>
+              <footer
+                class="md:pt-gutter-sm md:border-t md:border-warm-brown/20 flex items-center justify-between gap-gutter-sm">
+                <span
+                  class="hidden md:inline font-label text-label-sm text-deep-espresso whitespace-nowrap">Confirmado</span>
+                <button type="button" data-open-ticket data-event-title="Goiânia, GO"
+                  data-event-date="09 JAN · Sexta · 22h00" data-event-venue="Espaço Cerrado Acústico"
+                  data-event-lot="1º Lote · Confirmado" data-event-price="R$ 80"
+                  data-event-url="https://www.sympla.com.br"
+                  class="inline-flex items-center gap-1 font-label text-label-lg text-secondary hover:text-deep-espresso transition-colors duration-state-change">
+                  <span>Garantir Ingresso</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">east</span>
+                </button>
+              </footer>
+            </article>
+
+            <article
+              class="glass-sand h-full p-gutter-md md:p-gutter-lg rounded-xl flex md:flex-col items-center md:items-stretch justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-secondary tabular-nums">24 JAN · 21H30</span>
+                <h3 class="font-headline text-title-md md:text-headline-md text-deep-espresso">Uberlândia, MG</h3>
+                <p class="hidden md:block font-body text-body-md text-deep-espresso">Teatro Municipal</p>
+              </div>
+              <footer
+                class="md:pt-gutter-sm md:border-t md:border-warm-brown/20 flex items-center justify-between gap-gutter-sm">
+                <span class="hidden md:inline font-label text-label-sm text-deep-espresso whitespace-nowrap">2º
+                  Lote</span>
+                <button type="button" data-open-ticket data-event-title="Uberlândia, MG"
+                  data-event-date="24 JAN · Sábado · 21h30" data-event-venue="Teatro Municipal"
+                  data-event-lot="2º Lote Disponível" data-event-price="R$ 110"
+                  data-event-url="https://www.sympla.com.br"
+                  class="inline-flex items-center gap-1 font-label text-label-lg text-secondary hover:text-deep-espresso transition-colors duration-state-change">
+                  <span>Garantir Ingresso</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">east</span>
+                </button>
+              </footer>
+            </article>
+
+            <article
+              class="hidden md:flex glass-sand h-full p-gutter-lg rounded-xl flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-secondary tabular-nums">07 FEV · 20H00</span>
+                <h3 class="font-headline text-headline-md text-deep-espresso">Campinas, SP</h3>
+                <p class="font-body text-body-md text-deep-espresso">Estância Fazenda Real</p>
+              </div>
+              <footer
+                class="pt-gutter-sm border-t border-warm-brown/20 flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-deep-espresso whitespace-nowrap">Pré-venda</span>
+                <button type="button" data-open-ticket data-event-title="Campinas, SP"
+                  data-event-date="07 FEV · Sábado · 20h00" data-event-venue="Estância Fazenda Real"
+                  data-event-lot="Pré-venda Exclusiva" data-event-price="R$ 95"
+                  data-event-url="https://www.sympla.com.br"
+                  class="inline-flex items-center gap-1 font-label text-label-lg text-secondary hover:text-deep-espresso transition-colors duration-state-change">
+                  <span>Garantir Ingresso</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">east</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SOCIALS & BOOKING (REDES) -->
+    <section id="redes" data-section="redes"
+      class="shrink-0 w-screen h-screen snap-start flex items-center px-gutter-md pt-14 pb-gutter-md md:pl-40 md:pr-section md:py-gutter-xl">
+      <div class="w-full max-w-3xl mx-auto flex flex-col gap-gutter-md md:gap-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-warm-brown">Conecte-se</span>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-deep-espresso text-balance">
+              Redes &amp; Contato
+            </h2>
+          </div>
+          <span class="font-mono text-mono-sm text-warm-brown tabular-nums">04 / REDES</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm md:gap-gutter-md">
+          <a href="https://instagram.com/crisnogueira.cantora" target="_blank" rel="noopener noreferrer"
+            class="glass-sand glass-sand-interactive p-gutter-md md:p-gutter-lg rounded-xl flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-deep-espresso">Instagram</h3>
+              <p class="font-body text-body-md text-deep-espresso">@crisnogueira.cantora</p>
+            </div>
+            <span class="material-symbols-outlined text-secondary" aria-hidden="true">photo_camera</span>
+          </a>
+
+          <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer"
+            class="glass-sand glass-sand-interactive p-gutter-md md:p-gutter-lg rounded-xl flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-deep-espresso">Spotify</h3>
+              <p class="font-body text-body-md text-deep-espresso">Discografia &amp; Singles</p>
+            </div>
+            <span class="material-symbols-outlined text-secondary" aria-hidden="true">headphones</span>
+          </a>
+
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"
+            class="glass-sand glass-sand-interactive p-gutter-md md:p-gutter-lg rounded-xl flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-deep-espresso">YouTube</h3>
+              <p class="font-body text-body-md text-deep-espresso">Sessões Acústicas Ao Vivo</p>
+            </div>
+            <span class="material-symbols-outlined text-secondary" aria-hidden="true">smart_display</span>
+          </a>
+
+          <!-- <a href="mailto:contato@crisnogueira.com.br"
+            class="glass-sand glass-sand-interactive p-gutter-md md:p-gutter-lg rounded-xl flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-deep-espresso">Contratações &amp; Shows</h3>
+              <p class="font-body text-body-md text-deep-espresso">contato@crisnogueira.com.br</p>
+            </div>
+            <span class="material-symbols-outlined text-secondary" aria-hidden="true">mail</span>
+          </a>-->
+        </div>
+
+        <footer
+          class="pt-gutter-sm md:pt-gutter-md border-t border-warm-brown/20 flex items-center justify-between gap-gutter-md text-deep-espresso">
+          <span class="font-body text-body-md">© 2026 Cris Nogueira</span>
+          <button type="button" data-jump="hero"
+            class="nav-jump inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase text-warm-brown hover:text-deep-espresso transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">west</span>
+            <span>Voltar ao início</span>
+          </button>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Accessible Glassmorphic Ticket Modal -->
+  <div id="ticket-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-event-title"
+    class="ticket-modal fixed inset-0 z-50 flex items-end md:items-center justify-center p-gutter-md bg-deep-espresso/45 backdrop-blur-sm">
+    <div
+      class="ticket-modal-panel glass-sand w-full max-w-lg rounded-xl p-gutter-lg md:p-gutter-xl text-deep-espresso flex flex-col gap-gutter-md md:gap-gutter-lg"
+      style="background: rgba(255, 248, 240, 0.94);">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="modal-event-lot"
+            class="inline-flex w-fit items-center px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase">
+            Últimos Ingressos · 2º Lote
+          </span>
+          <h3 id="modal-event-title"
+            class="font-display text-headline-lg-mobile md:text-headline-lg text-deep-espresso">
+            Ribeirão Preto, SP
+          </h3>
+          <p id="modal-event-meta" class="font-mono text-mono-sm text-secondary tabular-nums">
+            14 DEZ · Sábado · 21h00 — Arena Villa Sertaneja
+          </p>
+        </div>
+        <button id="close-ticket-modal" type="button" aria-label="Fechar janela de ingressos"
+          class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full bg-warm-cream/80 border border-warm-brown/20 text-deep-espresso hover:bg-deep-espresso hover:text-sand-beige transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div
+        class="p-gutter-md rounded-lg bg-warm-cream/65 border border-warm-brown/20 flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-deep-espresso">Pista Acústica</span>
+          <span class="font-body text-body-md text-warm-brown">Acesso geral · Lote atual</span>
+        </div>
+        <span id="modal-event-price" class="font-headline text-headline-md text-secondary tabular-nums">R$ 90</span>
+      </div>
+
+      <div class="pt-gutter-sm border-t border-warm-brown/20 flex flex-wrap items-center justify-end gap-gutter-sm">
+        <button id="cancel-ticket-modal" type="button"
+          class="px-5 py-2.5 rounded-full bg-warm-cream/80 border border-warm-brown/20 text-deep-espresso font-label text-label-lg hover:bg-warm-cream transition-colors duration-state-change">
+          <span>Voltar</span>
+        </button>
+        <a id="modal-event-url" href="https://www.sympla.com.br" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-deep-espresso text-sand-beige font-label text-label-lg hover:bg-primary transition-colors duration-state-change">
+          <span>Confirmar na Bilheteria</span>
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_outward</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const track = document.getElementById('horizontal-track');
+      const blobLayer = document.getElementById('parallax-blobs');
+      const arcLayer = document.getElementById('parallax-arcs');
+      const jumpButtons = document.querySelectorAll('.nav-jump');
+      const navLinks = document.querySelectorAll('nav .nav-jump');
+      const sections = document.querySelectorAll('section[data-section]');
+
+      const ticketModal = document.getElementById('ticket-modal');
+      const modalTitle = document.getElementById('modal-event-title');
+      const modalMeta = document.getElementById('modal-event-meta');
+      const modalLot = document.getElementById('modal-event-lot');
+      const modalPrice = document.getElementById('modal-event-price');
+      const modalUrl = document.getElementById('modal-event-url');
+      const openTicketBtns = document.querySelectorAll('[data-open-ticket]');
+      const closeTicketBtn = document.getElementById('close-ticket-modal');
+      const cancelTicketBtn = document.getElementById('cancel-ticket-modal');
+
+      const DESKTOP_BP = 768;
+      let targetScroll = track ? track.scrollLeft : 0;
+      let currentScroll = targetScroll;
+      let rafId = null;
+
+      function isDesktop() {
+        return window.innerWidth >= DESKTOP_BP;
+      }
+
+      function maxScrollLeft() {
+        if (!track) return 0;
+        return Math.max(0, track.scrollWidth - track.clientWidth);
+      }
+
+      function updateParallax(scrollX) {
+        const progress = maxScrollLeft() > 0 ? scrollX / maxScrollLeft() : 0;
+        const blobOffset = -(progress * 110);
+        const arcOffset = -(progress * 55);
+        if (blobLayer) {
+          blobLayer.style.transform = 'translate3d(' + blobOffset.toFixed(2) + 'px, 0, 0)';
+        }
+        if (arcLayer) {
+          arcLayer.style.transform = 'translate3d(' + arcOffset.toFixed(2) + 'px, 0, 0)';
+        }
+      }
+
+      function stepScroll() {
+        if (!track) return;
+        const diff = targetScroll - currentScroll;
+        if (Math.abs(diff) < 0.4) {
+          currentScroll = targetScroll;
+          track.scrollLeft = currentScroll;
+          updateParallax(currentScroll);
+          rafId = null;
+          return;
+        }
+        currentScroll += diff * 0.14;
+        track.scrollLeft = currentScroll;
+        updateParallax(currentScroll);
+        rafId = window.requestAnimationFrame(stepScroll);
+      }
+
+      function scheduleScroll(nextTarget) {
+        targetScroll = Math.max(0, Math.min(maxScrollLeft(), nextTarget));
+        if (!rafId) {
+          currentScroll = track ? track.scrollLeft : 0;
+          rafId = window.requestAnimationFrame(stepScroll);
+        }
+      }
+
+      if (track) {
+        track.addEventListener(
+          'wheel',
+          function (e) {
+            if (!isDesktop()) return;
+            if (ticketModal && ticketModal.classList.contains('is-open')) return;
+            const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+            if (delta !== 0) {
+              e.preventDefault();
+              scheduleScroll(targetScroll + delta * 1.15);
+            }
+          },
+          { passive: false }
+        );
+
+        track.addEventListener(
+          'scroll',
+          function () {
+            if (!rafId) {
+              currentScroll = track.scrollLeft;
+              targetScroll = currentScroll;
+              window.requestAnimationFrame(function () {
+                updateParallax(track.scrollLeft);
+              });
+            }
+          },
+          { passive: true }
+        );
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeTicketModal();
+          return;
+        }
+        if (!isDesktop() || !track) return;
+        if (ticketModal && ticketModal.classList.contains('is-open')) return;
+
+        const step = Math.round(window.innerWidth * 0.65);
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          scheduleScroll(targetScroll + step);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          scheduleScroll(targetScroll - step);
+        }
+      });
+
+      jumpButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetId = btn.getAttribute('data-jump');
+          const targetEl = document.getElementById(targetId);
+          if (!targetEl || !track) return;
+          if (isDesktop()) {
+            scheduleScroll(targetEl.offsetLeft);
+          } else {
+            track.scrollTo({ left: targetEl.offsetLeft, behavior: 'smooth' });
+          }
+        });
+      });
+
+      if (track && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              const activeId = entry.target.getAttribute('data-section');
+              navLinks.forEach(function (btn) {
+                btn.classList.toggle('is-active', btn.getAttribute('data-jump') === activeId);
+              });
+            });
+          },
+          { root: track, threshold: 0.55 }
+        );
+        sections.forEach(function (sec) {
+          observer.observe(sec);
+        });
+      }
+
+      function openTicketModal(btn) {
+        if (!ticketModal) return;
+        const title = btn.getAttribute('data-event-title') || 'Ribeirão Preto, SP';
+        const date = btn.getAttribute('data-event-date') || '14 DEZ · Sábado · 21h00';
+        const venue = btn.getAttribute('data-event-venue') || 'Arena Villa Sertaneja';
+        const lot = btn.getAttribute('data-event-lot') || 'Últimos Ingressos';
+        const price = btn.getAttribute('data-event-price') || 'R$ 90';
+        const url = btn.getAttribute('data-event-url') || 'https://www.sympla.com.br';
+
+        if (modalTitle) modalTitle.textContent = title;
+        if (modalMeta) modalMeta.textContent = date + ' — ' + venue;
+        if (modalLot) modalLot.textContent = lot;
+        if (modalPrice) modalPrice.textContent = price;
+        if (modalUrl) modalUrl.setAttribute('href', url);
+
+        ticketModal.classList.add('is-open');
+        ticketModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeTicketModal() {
+        if (!ticketModal) return;
+        ticketModal.classList.remove('is-open');
+        ticketModal.setAttribute('aria-hidden', 'true');
+      }
+
+      openTicketBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openTicketModal(btn);
+        });
+      });
+
+      if (closeTicketBtn) closeTicketBtn.addEventListener('click', closeTicketModal);
+      if (cancelTicketBtn) cancelTicketBtn.addEventListener('click', closeTicketModal);
+      if (ticketModal) {
+        ticketModal.addEventListener('click', function (e) {
+          if (e.target === ticketModal) closeTicketModal();
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>
